@@ -1,8 +1,8 @@
 'use client'
 
 import Link from 'next/link'
-import { usePathname, useRouter } from 'next/navigation'
-import { useCallback, useState } from 'react'
+import { usePathname } from 'next/navigation'
+import { useCallback } from 'react'
 
 const links = [
   { href: '/', label: '首頁' },
@@ -12,8 +12,6 @@ const links = [
 
 export function Nav() {
   const pathname = usePathname()
-  const router = useRouter()
-  const [refreshing, setRefreshing] = useState(false)
 
   const handleNavClick = useCallback(
     (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
@@ -23,20 +21,18 @@ export function Nav() {
       e.preventDefault()
 
       if (window.scrollY > 0) {
-        // 不在最上方：滑回頂端
+        // 不在頂端：滑回頂端
         window.scrollTo({ top: 0, behavior: 'smooth' })
       } else {
-        // 已在最上方：刷新頁面，閃爍提示用戶知道有動作
-        setRefreshing(true)
-        router.refresh()
-        setTimeout(() => setRefreshing(false), 600)
+        // 已在頂端：整頁強制重新整理
+        window.location.reload()
       }
     },
-    [pathname, router]
+    [pathname]
   )
 
   return (
-    <header className={`w-full border-b border-border bg-primary-background/80 backdrop-blur-sm sticky top-0 z-40 transition-opacity duration-150 ${refreshing ? 'opacity-50' : 'opacity-100'}`}>
+    <header className="w-full border-b border-border bg-primary-background/80 backdrop-blur-sm sticky top-0 z-40">
       <nav
         aria-label="主導覽"
         className="max-w-6xl mx-auto px-6 md:px-10 h-16 flex items-center justify-between"
