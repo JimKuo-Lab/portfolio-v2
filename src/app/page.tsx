@@ -55,15 +55,9 @@ export default function Home() {
             initial={{ opacity: 0, scale: 0.97 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.7, delay: 0.15, ease: [0.4, 0, 0.2, 1] }}
-            className="lg:col-span-5 flex items-center justify-center"
+            className="lg:col-span-5 hidden lg:block"
           >
-            <div className="relative w-56 h-56 md:w-72 md:h-72 rounded-full overflow-hidden ring-4 ring-border shadow-lg flex-shrink-0">
-              <img
-                src="/images/avatar.jpg"
-                alt="郭哲瑋 Jim Kuo"
-                className="w-full h-full object-cover object-top"
-              />
-            </div>
+            {/* 此區塊預留給首頁 KKday 風格重設計 */}
           </motion.div>
         </div>
       </section>

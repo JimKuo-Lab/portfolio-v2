@@ -4,9 +4,9 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 
 const links = [
-  { href: '/work', label: 'Work' },
-  { href: '/writing', label: 'Writing' },
-  { href: '/about', label: 'About' },
+  { href: '/', label: '首頁' },
+  { href: '/work', label: '個案分析' },
+  { href: '/about', label: '關於我' },
 ]
 
 export function Nav() {
@@ -31,7 +31,7 @@ export function Nav() {
                 <Link
                   href={l.href}
                   className={`font-body text-sm md:text-base transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-primary rounded-sm ${
-                    pathname.startsWith(l.href)
+                    (l.href === '/' ? pathname === '/' : pathname.startsWith(l.href))
                       ? 'text-accent-primary'
                       : 'text-text-secondary hover:text-text-primary'
                   }`}

@@ -59,12 +59,11 @@ export default function About() {
           className="flex items-center gap-5 mb-8"
         >
           <img
-            src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=200&q=80"
+            src="/images/avatar.jpg"
             alt="郭哲瑋 Jim Kuo 的頭像"
-            className="w-20 h-20 md:w-24 md:h-24 rounded-full object-cover border-2 border-accent-secondary"
+            className="w-20 h-20 md:w-24 md:h-24 rounded-full object-cover object-top border-2 border-accent-secondary flex-shrink-0"
           />
           <div>
-            <SectionEyebrow className="mb-2">About</SectionEyebrow>
             <h1 className="font-heading text-3xl md:text-4xl text-text-primary tracking-tight">
               郭哲瑋 <span className="text-text-muted font-normal">Jim Kuo</span>
             </h1>
@@ -97,7 +96,6 @@ export default function About() {
       </section>
 
       <section className="max-w-3xl mx-auto px-6 md:px-10 pb-12">
-        <SectionEyebrow className="mb-4">經歷</SectionEyebrow>
         <h2 className="font-heading text-2xl md:text-3xl text-text-primary mb-8 tracking-tight">走過的路</h2>
         <ol className="border-l border-border pl-6 md:pl-8 space-y-8">
           {timeline.map((t) => (
@@ -115,7 +113,6 @@ export default function About() {
 
       <section className="max-w-3xl mx-auto px-6 md:px-10 pb-24 md:pb-32">
         <div className="border-t border-border pt-10">
-          <SectionEyebrow className="mb-3">Contact</SectionEyebrow>
           <h2 className="font-heading text-2xl md:text-3xl text-text-primary mb-6">想聊聊就直接寫信來</h2>
           <div className="flex flex-col sm:flex-row gap-4">
             <a
