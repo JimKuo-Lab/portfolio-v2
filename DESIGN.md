@@ -128,13 +128,30 @@ Not yet audited — refer to `src/components/Footer.tsx`.
 
 | Route | File | Notes |
 |---|---|---|
-| `/` | `src/app/page.tsx` | Hero + pull-quote + featured cases + latest writing + CTA |
-| `/work` | `src/app/work/page.tsx` | Case listing |
-| `/work/[slug]` | `src/app/work/[slug]/page.tsx` | Case detail |
-| `/writing` | `src/app/writing/page.tsx` | Article listing |
-| `/about` | `src/app/about/page.tsx` | About page |
+| `/` | `src/app/page.tsx` | 電梯簡報 + 精選案例水平畫廊（前3則）+ CTA |
+| `/work` | `src/app/work/page.tsx` | 個案分析列表 |
+| `/work/[slug]` | `src/app/work/[slug]/page.tsx` | 個案詳細 |
+| `/writing` | `src/app/writing/page.tsx` | 文章列表（nav 已移除入口，頁面仍存在）|
+| `/about` | `src/app/about/page.tsx` | 關於我（含圓形頭像 /images/avatar.jpg）|
 
 Data driven from `src/data/cases.ts` and `src/data/articles.ts`.
+
+## Nav
+
+| 項目 | 路由 | 行為 |
+|---|---|---|
+| Logo「郭哲瑋 Jim Kuo」| `/` | 點擊同頁：不在頂端 → scroll top；已在頂端 → reload |
+| 首頁 | `/` | 同上 |
+| 個案分析 | `/work` | 同上 |
+| 關於我 | `/about` | 同上 |
+| 履歷 ↓ | Google Drive | 新分頁開啟 |
+
+## Pending（待 Jim 填入）
+
+- `public/images/avatar.jpg` — 頭像照片（About 頁面使用，建議 400×400px 以上正方形）
+- `src/app/page.tsx` Section 1 — 電梯簡報正文（✏️ 標記處）
+- `src/app/page.tsx` Section 3 — 真實 email + LinkedIn 連結
+- `src/app/about/page.tsx` — 真實 email + LinkedIn 連結
 
 ---
 
