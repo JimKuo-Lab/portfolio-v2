@@ -1,7 +1,7 @@
 'use client'
 
 import Link from 'next/link'
-import { usePathname } from 'next/navigation'
+import { usePathname, useRouter } from 'next/navigation'
 import { useCallback, useState } from 'react'
 
 const links = [
@@ -12,7 +12,8 @@ const links = [
 
 export function Nav() {
   const pathname = usePathname()
-  const [feedbackHref, setFeedbackHref] = useState<string | null>(null)
+  const router = useRouter()
+  const [refreshing, setRefreshing] = useState(false)
 
   const handleNavClick = useCallback(
     (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
@@ -22,18 +23,20 @@ export function Nav() {
       e.preventDefault()
 
       if (window.scrollY > 0) {
+        // 不在最上方：滑回頂端
         window.scrollTo({ top: 0, behavior: 'smooth' })
       } else {
-        // 已在最上方：給短暫視覺回饋
-        setFeedbackHref(href)
-        setTimeout(() => setFeedbackHref(null), 400)
+        // 已在最上方：刷新頁面，閃爍提示用戶知道有動作
+        setRefreshing(true)
+        router.refresh()
+        setTimeout(() => setRefreshing(false), 600)
       }
     },
-    [pathname]
+    [pathname, router]
   )
 
   return (
-    <header className="w-full border-b border-border bg-primary-background/80 backdrop-blur-sm sticky top-0 z-40">
+    <header className={`w-full border-b border-border bg-primary-background/80 backdrop-blur-sm sticky top-0 z-40 transition-opacity duration-150 ${refreshing ? 'opacity-50' : 'opacity-100'}`}>
       <nav
         aria-label="主導覽"
         className="max-w-6xl mx-auto px-6 md:px-10 h-16 flex items-center justify-between"
@@ -49,7 +52,6 @@ export function Nav() {
           <ul className="flex items-center gap-6 md:gap-8">
             {links.map((l) => {
               const isActive = l.href === '/' ? pathname === '/' : pathname.startsWith(l.href)
-              const isFeedback = feedbackHref === l.href
               return (
                 <li key={l.href}>
                   <Link
@@ -59,7 +61,7 @@ export function Nav() {
                       isActive
                         ? 'text-accent-primary'
                         : 'text-text-secondary hover:text-text-primary'
-                    } ${isFeedback ? 'opacity-50' : ''}`}
+                    }`}
                   >
                     {l.label}
                   </Link>
