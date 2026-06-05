@@ -33,8 +33,8 @@ export function ArticleListItem({ article, index = 0, showCategory = true }: Pro
       <p className="font-body text-text-secondary leading-relaxed mb-3 max-w-2xl">
         {article.summary}
       </p>
-      <a href="#" className="inline-flex items-center gap-1.5 font-body text-sm text-accent-primary hover:gap-2 transition-all">
-        繼續閱讀
+      <a href={`/writing/${article.slug}`} className="inline-flex items-center gap-1.5 font-body text-sm text-accent-primary hover:gap-2 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-primary rounded-sm">
+        閱讀全文
         <ArrowRightIcon className="w-4 h-4" aria-hidden />
       </a>
     </motion.article>

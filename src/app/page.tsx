@@ -8,6 +8,8 @@ import { SectionEyebrow } from '@/components/SectionEyebrow'
 import { cases } from '@/data/cases'
 import { articles } from '@/data/articles'
 
+// SectionEyebrow is used once in the Hero for brand identity — intentional single use
+
 export default function Home() {
   const featured = cases.slice(0, 2)
   const latest = articles.slice(0, 2)
@@ -78,7 +80,7 @@ export default function Home() {
           >
             很多產品死在想法和執行之間的落差。
             <br className="hidden md:block" />
-            <span className="text-[#D9CFBF]">關係複雜時,規格對不上;組織混亂時,方向跑掉。</span>
+            <span className="text-text-on-dark-muted">關係複雜時,規格對不上;組織混亂時,方向跑掉。</span>
             <br className="hidden md:block" />
             我的工作,是讓這兩件事不要發生。
           </motion.blockquote>
@@ -94,7 +96,6 @@ export default function Home() {
         <div className="max-w-6xl mx-auto px-6 md:px-10 py-20 md:py-28">
           <div className="flex items-end justify-between mb-12 flex-wrap gap-4">
             <div>
-              <SectionEyebrow className="mb-3">精選案例</SectionEyebrow>
               <h2 className="font-heading text-3xl md:text-4xl text-text-primary tracking-tight">
                 我做過、還願意一講再講的事
               </h2>
@@ -112,7 +113,6 @@ export default function Home() {
       {/* Latest writing */}
       <section className="bg-secondary-background">
         <div className="max-w-4xl mx-auto px-6 md:px-10 py-20 md:py-24">
-          <SectionEyebrow className="mb-3">最新思考</SectionEyebrow>
           <h2 className="font-heading text-3xl md:text-4xl text-text-primary tracking-tight mb-8">
             我最近在想的事
           </h2>

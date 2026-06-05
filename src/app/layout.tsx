@@ -1,18 +1,19 @@
 import type { Metadata } from 'next'
-import { Lora, Inter, JetBrains_Mono } from 'next/font/google'
+import { Bitter, Fira_Sans, JetBrains_Mono } from 'next/font/google'
 import './globals.css'
 import { Nav } from '@/components/Nav'
 import { Footer } from '@/components/Footer'
 
-const lora = Lora({
-  variable: '--font-lora',
+const bitter = Bitter({
+  variable: '--font-bitter',
   subsets: ['latin'],
   display: 'swap',
 })
 
-const inter = Inter({
-  variable: '--font-inter',
+const firaSans = Fira_Sans({
+  variable: '--font-fira',
   subsets: ['latin'],
+  weight: ['300', '400', '500', '600'],
   display: 'swap',
 })
 
@@ -31,7 +32,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="zh-TW"
-      className={`${lora.variable} ${inter.variable} ${jetbrainsMono.variable}`}
+      className={`${bitter.variable} ${firaSans.variable} ${jetbrainsMono.variable}`}
     >
       <body className="min-h-screen bg-primary-background text-text-primary font-body flex flex-col">
         <Nav />

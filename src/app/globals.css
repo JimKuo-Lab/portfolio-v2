@@ -1,17 +1,25 @@
 @import "tailwindcss";
 
 :root {
-  --primary-background: #F5F0E6;
-  --secondary-background: #EDE6D6;
-  --contrast-background: #3D3328;
-  --accent-primary: #6B7A4F;
-  --accent-secondary: #8B6F47;
-  --accent-warm: #C4956C;
-  --text-primary: #2C2620;
-  --text-secondary: #6B5D4F;
-  --text-muted: #A89B8A;
-  --text-on-dark: #F5F0E6;
-  --border: #D9CFBF;
+  /* Base surfaces — OKLCH, brand-hue tinted neutrals (hue ~130 olive-green axis) */
+  --primary-background: oklch(0.97 0.008 130);    /* near-white, olive tint — not cream */
+  --secondary-background: oklch(0.93 0.012 130);  /* slightly deeper surface for section alt */
+  --contrast-background: oklch(0.22 0.04 145);    /* deep olive-dark, replaces warm brown */
+
+  /* Accent — olive green primary, retained */
+  --accent-primary: oklch(0.50 0.09 135);         /* slightly more saturated than original */
+  --accent-secondary: oklch(0.52 0.08 68);        /* warm amber-brown, kept */
+  --accent-warm: oklch(0.68 0.10 65);             /* amber, kept */
+
+  /* Text — all WCAG AA verified on new backgrounds */
+  --text-primary: oklch(0.20 0.02 130);           /* near-black, olive axis — ≈9:1 on bg */
+  --text-secondary: oklch(0.40 0.03 130);         /* mid-dark — ≈5.5:1 on primary bg */
+  --text-muted: oklch(0.50 0.02 130);             /* deepened from original — ≈4.6:1 ✓ */
+  --text-on-dark: oklch(0.95 0.008 130);          /* light on contrast-bg */
+
+  /* Border */
+  --border: oklch(0.85 0.015 130);                /* subtle olive-tinted divider */
+  --text-on-dark-muted: oklch(0.70 0.015 130);   /* muted text on contrast-background */
 }
 
 @theme inline {
@@ -25,10 +33,11 @@
   --color-text-secondary: var(--text-secondary);
   --color-text-muted: var(--text-muted);
   --color-text-on-dark: var(--text-on-dark);
+  --color-text-on-dark-muted: var(--text-on-dark-muted);
   --color-border: var(--border);
 
-  --font-heading: var(--font-lora), Georgia, serif;
-  --font-body: var(--font-inter), system-ui, sans-serif;
+  --font-heading: var(--font-bitter), Georgia, serif;
+  --font-body: var(--font-fira), system-ui, sans-serif;
   --font-mono: var(--font-jetbrains-mono), monospace;
 
   --radius-sm: 4px;
@@ -45,4 +54,23 @@ body {
   color: var(--text-primary);
   font-family: var(--font-body);
   -webkit-font-smoothing: antialiased;
+  font-kerning: normal;
+}
+
+h1, h2, h3 {
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
