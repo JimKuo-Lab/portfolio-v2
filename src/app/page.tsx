@@ -1,137 +1,156 @@
 'use client'
 
 import { motion } from 'framer-motion'
+import Link from 'next/link'
+import { ArrowRightIcon } from 'lucide-react'
 import { ButtonLink } from '@/components/Button'
-import { CaseCard } from '@/components/CaseCard'
-import { ArticleListItem } from '@/components/ArticleListItem'
-import { SectionEyebrow } from '@/components/SectionEyebrow'
 import { cases } from '@/data/cases'
-import { articles } from '@/data/articles'
 
-// SectionEyebrow is used once in the Hero for brand identity — intentional single use
+const featured = cases.slice(0, 3)
 
 export default function Home() {
-  const featured = cases.slice(0, 2)
-  const latest = articles.slice(0, 2)
-
   return (
     <main className="w-full">
-      {/* Hero */}
+
+      {/* ─────────────────────────────────────────────────────────────
+          Section 1 — 自我介紹（電梯簡報）
+          ✏️ 填寫說明：這一區是你的 30 秒版本，版本 A 架構：
+            [身份定位] → [核心做法 + 具體故事] → [合作的感受]
+          ───────────────────────────────────────────────────────────── */}
       <section className="bg-primary-background">
-        <div className="max-w-6xl mx-auto px-6 md:px-10 pt-16 md:pt-24 pb-20 md:pb-28 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-          <div className="lg:col-span-7">
-            <motion.div
-              initial={{ opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, ease: [0.4, 0, 0.2, 1] }}
-            >
-              <SectionEyebrow className="mb-5">AI Product Manager · 台北</SectionEyebrow>
-              <h1 className="font-heading text-4xl sm:text-5xl md:text-6xl leading-[1.15] text-text-primary tracking-tight">
-                在複雜關係中,把抽象想法
-                <br />
-                變成具體可落地系統的
-                <span className="text-accent-primary"> AI PM</span>
-              </h1>
-            </motion.div>
-            <motion.p
-              initial={{ opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.12, ease: [0.4, 0, 0.2, 1] }}
-              className="font-body text-base md:text-lg text-text-secondary leading-relaxed mt-6 max-w-xl"
-            >
-              具備集團與中型企業營運經驗,擅長 0-1 產品開發、AI 導入與跨功能協作。
-            </motion.p>
-            <motion.div
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.22 }}
-              className="flex flex-col sm:flex-row gap-3 mt-9"
-            >
-              <ButtonLink to="/work" variant="primary">看我的案例</ButtonLink>
-              <ButtonLink to="/about" variant="ghost">認識我</ButtonLink>
-            </motion.div>
-          </div>
+        <div className="max-w-3xl mx-auto px-6 md:px-10 pt-20 md:pt-28 pb-16 md:pb-20">
           <motion.div
-            initial={{ opacity: 0, scale: 0.97 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.7, delay: 0.15, ease: [0.4, 0, 0.2, 1] }}
-            className="lg:col-span-5 hidden lg:block"
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, ease: [0.4, 0, 0.2, 1] }}
           >
-            {/* 此區塊預留給首頁 KKday 風格重設計 */}
+            {/* ✏️ [身份定位] 替換這一行：你的角色 + 一個定語，例如「AI PM・在混亂中找到秩序的人」 */}
+            <p className="font-body text-sm text-accent-secondary tracking-wide mb-5 uppercase">
+              AI Product Manager · 台北
+            </p>
+
+            {/* ✏️ [核心做法] 替換 h1：你做 PM 的第一個動作是什麼？（以終為始的那個邏輯，30 字以內） */}
+            <h1 className="font-heading text-4xl md:text-5xl text-text-primary leading-[1.2] tracking-tight mb-7">
+              我做 PM 的第一個動作，<br />
+              不是列功能，<br className="hidden sm:block" />
+              而是先想清楚在解什麼問題。
+            </h1>
+
+            {/* ✏️ [具體故事 + 合作感受] 替換這兩段：
+                第一段：一個具體案例（攝影機 / 遮陽棚那個故事，或其他類似的）
+                第二段：你替跨部門預想困難的那個習慣，用一兩句話說出來
+                目標：讀完這兩段，對方記得你的做事方式和合作感 */}
+            <div className="space-y-4 font-body text-base md:text-lg text-text-secondary leading-relaxed max-w-2xl">
+              <p>
+                有一次工程師花了兩週討論怎麼讓攝影機不被陽光干擾。我問了一句「場域有沒有搭遮陽棚？」——問題就消失了。這就是我的做事方式：把資源放在對的問題上，而不是對的解法上。
+              </p>
+              <p>
+                合作的人說，我會在他們開口之前就幫他們想到問題。計畫排好之前，我已經把各方可能撞到的牆標進去了。
+              </p>
+            </div>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.2 }}
+            className="flex flex-col sm:flex-row gap-3 mt-10"
+          >
+            <ButtonLink to="/work" variant="primary">看我的案例</ButtonLink>
+            <ButtonLink to="/about" variant="ghost">認識我</ButtonLink>
           </motion.div>
         </div>
       </section>
 
-      {/* Problem resonance */}
-      <section className="bg-contrast-background">
-        <div className="max-w-4xl mx-auto px-6 md:px-10 py-20 md:py-28">
-          <motion.blockquote
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-80px' }}
-            transition={{ duration: 0.7 }}
-            className="font-heading text-2xl md:text-4xl leading-[1.5] text-text-on-dark"
-          >
-            很多產品死在想法和執行之間的落差。
-            <br className="hidden md:block" />
-            <span className="text-text-on-dark-muted">關係複雜時,規格對不上;組織混亂時,方向跑掉。</span>
-            <br className="hidden md:block" />
-            我的工作,是讓這兩件事不要發生。
-          </motion.blockquote>
-          <div className="mt-10 flex items-center gap-4 text-text-on-dark/70">
-            <span className="h-px w-10 bg-text-on-dark/40" />
-            <span className="font-mono text-xs uppercase tracking-[0.2em]">Jim Kuo</span>
-          </div>
-        </div>
-      </section>
-
-      {/* Featured cases */}
-      <section className="bg-primary-background">
-        <div className="max-w-6xl mx-auto px-6 md:px-10 py-20 md:py-28">
-          <div className="flex items-end justify-between mb-12 flex-wrap gap-4">
-            <div>
-              <h2 className="font-heading text-3xl md:text-4xl text-text-primary tracking-tight">
-                我做過、還願意一講再講的事
-              </h2>
-            </div>
-            <a href="/work" className="font-body text-sm text-accent-primary hover:underline self-start md:self-end">
-              查看全部 →
-            </a>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
-            {featured.map((c, i) => <CaseCard key={c.slug} caseItem={c} index={i} />)}
-          </div>
-        </div>
-      </section>
-
-      {/* Latest writing */}
-      <section className="bg-secondary-background">
-        <div className="max-w-4xl mx-auto px-6 md:px-10 py-20 md:py-24">
-          <h2 className="font-heading text-3xl md:text-4xl text-text-primary tracking-tight mb-8">
-            我最近在想的事
+      {/* ─────────────────────────────────────────────────────────────
+          Section 2 — 精選案例畫廊（水平滑動）
+          自動抓 cases.ts 前三則，標題 / 摘要在 cases.ts 裡改
+          ───────────────────────────────────────────────────────────── */}
+      <section className="bg-secondary-background py-16 md:py-20">
+        <div className="max-w-6xl mx-auto px-6 md:px-10 mb-8 flex items-end justify-between">
+          <h2 className="font-heading text-2xl md:text-3xl text-text-primary tracking-tight">
+            精選個案
           </h2>
-          <div>
-            {latest.map((a, i) => <ArticleListItem key={a.slug} article={a} index={i} />)}
-          </div>
-          <div className="mt-8">
-            <a href="/writing" className="font-body text-sm text-accent-primary hover:underline">所有文章 →</a>
-          </div>
+          <Link
+            href="/work"
+            className="font-body text-sm text-accent-primary hover:underline flex items-center gap-1"
+          >
+            全部案例 <ArrowRightIcon className="w-3.5 h-3.5" aria-hidden />
+          </Link>
         </div>
+
+        {/* 水平滑動畫廊 */}
+        <div className="overflow-x-auto pb-4 scroll-smooth">
+          <ul
+            className="flex gap-5 px-6 md:px-10 max-w-none"
+            style={{ width: 'max-content' }}
+          >
+            {featured.map((c, i) => (
+              <motion.li
+                key={c.slug}
+                initial={{ opacity: 0, x: 20 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true, margin: '-40px' }}
+                transition={{ duration: 0.45, delay: i * 0.08, ease: [0.4, 0, 0.2, 1] }}
+                className="w-80 md:w-96 flex-shrink-0 bg-primary-background border-t-2 border-accent-primary pt-5 pb-6 px-6 flex flex-col"
+              >
+                <div className="flex flex-wrap gap-1.5 mb-4">
+                  {c.tags.map((t) => (
+                    <span
+                      key={t}
+                      className="font-body text-[11px] px-2 py-0.5 rounded-sm bg-secondary-background text-text-secondary border border-border"
+                    >
+                      {t}
+                    </span>
+                  ))}
+                </div>
+                <h3 className="font-heading text-lg md:text-xl text-text-primary leading-snug mb-3 flex-1">
+                  {c.title}
+                </h3>
+                <p className="font-body text-sm text-text-secondary leading-relaxed mb-5">
+                  {c.summary}
+                </p>
+                <Link
+                  href={`/work/${c.slug}`}
+                  className="inline-flex items-center gap-1.5 font-body text-sm text-accent-primary hover:gap-2.5 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-primary rounded-sm self-start"
+                >
+                  看完整案例
+                  <ArrowRightIcon className="w-4 h-4" aria-hidden />
+                </Link>
+              </motion.li>
+            ))}
+          </ul>
+        </div>
+
+        {/* 滑動提示（行動裝置） */}
+        <p className="font-body text-xs text-text-muted text-center mt-6 md:hidden">
+          左右滑動查看更多
+        </p>
       </section>
 
-      {/* CTA */}
-      <section className="bg-primary-background">
-        <div className="max-w-3xl mx-auto px-6 md:px-10 py-24 md:py-32 text-center">
-          <h2 className="font-heading text-4xl md:text-5xl text-text-primary mb-6 tracking-tight">想聊聊?</h2>
-          <p className="font-body text-base md:text-lg text-text-secondary leading-relaxed mb-10 max-w-xl mx-auto">
-            不管是產品、AI、或者只是好奇心驅動的對話,我都歡迎。
+      {/* ─────────────────────────────────────────────────────────────
+          Section 3 — CTA（找到我）
+          ✏️ 填寫說明：替換 email 和 LinkedIn 連結為真實資訊
+          ───────────────────────────────────────────────────────────── */}
+      <section className="bg-contrast-background">
+        <div className="max-w-3xl mx-auto px-6 md:px-10 py-20 md:py-24 text-center">
+          {/* ✏️ 替換這個標題：你希望訪客主動聯繫你的那句話，直接、不客套 */}
+          <h2 className="font-heading text-3xl md:text-4xl text-text-on-dark mb-4 tracking-tight">
+            有想法想聊，就直接找我。
+          </h2>
+          {/* ✏️ 替換這段描述：你歡迎什麼樣的對話（具體說出來比「歡迎各種對話」更有力） */}
+          <p className="font-body text-base text-text-on-dark-muted leading-relaxed mb-10 max-w-lg mx-auto">
+            不管是產品合作、AI 導入的困難、或只是好奇心驅動的對話，我都想聽。
           </p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
+            {/* ✏️ 替換 href 為你的真實 email */}
             <ButtonLink href="mailto:hello@jimkuo.example" variant="primary">寄信給我</ButtonLink>
+            {/* ✏️ 替換 href 為你的 LinkedIn 網址 */}
             <ButtonLink href="https://linkedin.com" external variant="ghost">LinkedIn</ButtonLink>
           </div>
         </div>
       </section>
+
     </main>
   )
 }

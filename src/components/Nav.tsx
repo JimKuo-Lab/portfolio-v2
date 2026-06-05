@@ -2,6 +2,7 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
+import { useCallback, useState } from 'react'
 
 const links = [
   { href: '/', label: '首頁' },
@@ -11,6 +12,25 @@ const links = [
 
 export function Nav() {
   const pathname = usePathname()
+  const [feedbackHref, setFeedbackHref] = useState<string | null>(null)
+
+  const handleNavClick = useCallback(
+    (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+      const isCurrentPage = href === '/' ? pathname === '/' : pathname.startsWith(href)
+      if (!isCurrentPage) return
+
+      e.preventDefault()
+
+      if (window.scrollY > 0) {
+        window.scrollTo({ top: 0, behavior: 'smooth' })
+      } else {
+        // 已在最上方：給短暫視覺回饋
+        setFeedbackHref(href)
+        setTimeout(() => setFeedbackHref(null), 400)
+      }
+    },
+    [pathname]
+  )
 
   return (
     <header className="w-full border-b border-border bg-primary-background/80 backdrop-blur-sm sticky top-0 z-40">
@@ -20,26 +40,32 @@ export function Nav() {
       >
         <Link
           href="/"
+          onClick={(e) => handleNavClick(e, '/')}
           className="font-heading text-lg md:text-xl text-text-primary hover:text-accent-primary transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-primary rounded-sm"
         >
           郭哲瑋 <span className="text-text-muted font-normal">Jim Kuo</span>
         </Link>
         <div className="flex items-center gap-6 md:gap-8">
           <ul className="flex items-center gap-6 md:gap-8">
-            {links.map((l) => (
-              <li key={l.href}>
-                <Link
-                  href={l.href}
-                  className={`font-body text-sm md:text-base transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-primary rounded-sm ${
-                    (l.href === '/' ? pathname === '/' : pathname.startsWith(l.href))
-                      ? 'text-accent-primary'
-                      : 'text-text-secondary hover:text-text-primary'
-                  }`}
-                >
-                  {l.label}
-                </Link>
-              </li>
-            ))}
+            {links.map((l) => {
+              const isActive = l.href === '/' ? pathname === '/' : pathname.startsWith(l.href)
+              const isFeedback = feedbackHref === l.href
+              return (
+                <li key={l.href}>
+                  <Link
+                    href={l.href}
+                    onClick={(e) => handleNavClick(e, l.href)}
+                    className={`font-body text-sm md:text-base transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-primary rounded-sm select-none ${
+                      isActive
+                        ? 'text-accent-primary'
+                        : 'text-text-secondary hover:text-text-primary'
+                    } ${isFeedback ? 'opacity-50' : ''}`}
+                  >
+                    {l.label}
+                  </Link>
+                </li>
+              )
+            })}
           </ul>
           <span className="hidden md:block w-px h-4 bg-border" />
           <a
